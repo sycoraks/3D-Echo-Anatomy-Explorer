@@ -1,18 +1,42 @@
 {
   "name": "3d-echo-anatomy-explorer",
-  "version": "0.3.0",
-  "description": "Whole-heart 3D explorer with unrestricted trackball rotation and probe-controlled section plane",
+  "version": "0.4.0",
+  "description": "Whole-heart 3D explorer with free rotation, bottom probe controls and a translucent fan-shaped scan sector",
   "main": "main.js",
   "author": "3D Echo Anatomy Explorer",
   "license": "UNLICENSED",
-  "scripts": { "start": "electron .", "dist:win": "electron-builder --win portable" },
-  "devDependencies": { "electron": "^34.0.0", "electron-builder": "^25.1.8" },
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
   "build": {
     "appId": "org.echoanatomy.explorer",
     "productName": "3D Echo Anatomy Explorer",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "index.html", "package.json", "human-heart.glb"],
-    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] },
-    "portable": { "artifactName": "3D-Echo-Anatomy-Explorer-${version}-Portable.exe" }
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json",
+      "human-heart.glb"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "3D-Echo-Anatomy-Explorer-${version}-Portable.exe"
+    }
   }
 }

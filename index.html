@@ -5,18 +5,37 @@
 <title>3D Echo Anatomy Explorer 0.3</title>
 <style>
 :root{color-scheme:dark;--bg:#0c151d;--panel:#172630;--panel2:#203743;--line:#35515f;--text:#edf5f8;--muted:#a9bdc7;--accent:#5cc9d9;--gold:#e1bd79}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Segoe UI,sans-serif;height:100vh;overflow:hidden}header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#111e27;border-bottom:1px solid var(--line)}header strong{font-size:16px}header span{font-size:12px;color:var(--muted)}main{height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,1fr) 330px}.stage{position:relative;min-width:0;min-height:0}#view{width:100%;height:100%;display:block}.side{background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto}.section{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}h3{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#b9d0da;margin:0 0 10px}label{display:flex;justify-content:space-between;align-items:center;margin:9px 0 5px;color:#e3edf1}input[type=range]{width:100%;accent-color:var(--accent)}button,select{background:#223a47;border:1px solid #416170;color:var(--text);border-radius:7px;padding:8px 10px;cursor:pointer}button:hover,button.active{border-color:var(--accent);background:#155568}.row{display:flex;gap:7px;flex-wrap:wrap}.row button{flex:1}.toggle{display:flex;align-items:center;gap:8px;margin:8px 0}.toggle input{accent-color:var(--accent)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.tag{position:absolute;top:13px;left:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#101a22e8;font-size:11px}.status{position:absolute;bottom:12px;left:13px;max-width:70%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#101a22e8;color:var(--muted);font-size:11px}.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none;text-align:center;padding:24px}.error{color:#ffb2a8}.pill{border:1px solid #37616b;color:#aee4ec;border-radius:99px;padding:3px 7px;font-size:10px}.note{background:#2b2922;border-left:3px solid var(--gold);padding:9px;border-radius:0 6px 6px 0}.small{font-size:11px;color:var(--muted);line-height:1.5}.axis{font-size:11px;color:#a9bdc7;margin-top:8px}.signature{position:fixed;right:14px;bottom:10px;z-index:50;padding:5px 9px;border:1px solid #35515f;border-radius:7px;background:rgba(12,21,29,.82);color:#c7d7de;font-size:11px;letter-spacing:.2px;pointer-events:none;user-select:none;backdrop-filter:blur(5px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Segoe UI,sans-serif;height:100vh;overflow:hidden}header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#111e27;border-bottom:1px solid var(--line)}header strong{font-size:16px}header span{font-size:12px;color:var(--muted)}main{height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,1fr) 330px}.stage{position:relative;min-width:0;min-height:0}#view{width:100%;height:100%;display:block}.side{background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto}.section{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}h3{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#b9d0da;margin:0 0 10px}label{display:flex;justify-content:space-between;align-items:center;margin:9px 0 5px;color:#e3edf1}input[type=range]{width:100%;accent-color:var(--accent)}button,select{background:#223a47;border:1px solid #416170;color:var(--text);border-radius:7px;padding:8px 10px;cursor:pointer}button:hover,button.active{border-color:var(--accent);background:#155568}.row{display:flex;gap:7px;flex-wrap:wrap}.row button{flex:1}.toggle{display:flex;align-items:center;gap:8px;margin:8px 0}.toggle input{accent-color:var(--accent)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.tag{position:absolute;top:13px;left:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#101a22e8;font-size:11px}.status{position:absolute;top:52px;left:13px;bottom:auto;max-width:70%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#101a22e8;color:var(--muted);font-size:11px}.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none;text-align:center;padding:24px}.error{color:#ffb2a8}.pill{border:1px solid #37616b;color:#aee4ec;border-radius:99px;padding:3px 7px;font-size:10px}.note{background:#2b2922;border-left:3px solid var(--gold);padding:9px;border-radius:0 6px 6px 0}.small{font-size:11px;color:var(--muted);line-height:1.5}.axis{font-size:11px;color:#a9bdc7;margin-top:8px}.probe-controls{position:absolute;z-index:20;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));padding:9px 10px;background:rgba(12,21,29,.91);border:1px solid #35515f;border-radius:12px;box-shadow:0 8px 28px #0008;backdrop-filter:blur(8px)}.control-title{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#a9bdc7;margin:0 0 6px}.control-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.control-grid button{padding:7px 3px;font-size:10px;line-height:1.15;min-height:34px;touch-action:none;user-select:none}.control-grid button:active{background:#155568;border-color:var(--accent)}.control-group+.control-group{margin-top:8px}.signature{position:fixed;right:14px;bottom:10px;z-index:50;padding:5px 9px;border:1px solid #35515f;border-radius:7px;background:rgba(12,21,29,.82);color:#c7d7de;font-size:11px;letter-spacing:.2px;pointer-events:none;user-select:none;backdrop-filter:blur(5px)}
 @media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 46vh}.side{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header><strong>3D Echo Anatomy Explorer <span class="pill">v0.3</span></strong><span>Whole-heart view · Free rotation · Probe-controlled section</span></header>
+<header><strong>3D Echo Anatomy Explorer <span class="pill">v0.3</span></strong><span>Whole-heart view · Free rotation · Probe-controlled sector scan</span></header>
 <main>
-<section class="stage"><canvas id="view"></canvas><div class="tag">WHOLE HEART + MOVABLE ECHO PROBE</div><div class="loading" id="loading">Loading complete intact heart model…</div><div class="status">Drag empty space: free trackball rotation · Right-drag: pan · Wheel: zoom · Select probe gizmo to move/rotate</div></section>
+<section class="stage"><canvas id="view"></canvas><div class="tag">WHOLE HEART + MOVABLE ECHO PROBE</div><div class="loading" id="loading">Loading complete intact heart model…</div><div class="status">Drag empty space: free heart rotation · Right-drag: pan · Wheel: zoom. Use bottom buttons for precise probe control.</div>
+<div class="probe-controls">
+  <div class="control-group"><div class="control-title">Probe movement</div><div class="control-grid">
+    <button id="moveUp" title="Move probe upward">↑ Up</button>
+    <button id="moveDown" title="Move probe downward">↓ Down</button>
+    <button id="moveLeft" title="Move probe left">← Left</button>
+    <button id="moveRight" title="Move probe right">→ Right</button>
+    <button id="moveForward" title="Move probe forward">↗ Forward</button>
+    <button id="moveBack" title="Move probe backward">↙ Back</button>
+  </div></div>
+  <div class="control-group"><div class="control-title">Probe orientation</div><div class="control-grid">
+    <button id="rotateCCW" title="Rotate counterclockwise">↶ Rotate CCW</button>
+    <button id="rotateCW" title="Rotate clockwise">↷ Rotate CW</button>
+    <button id="tiltUp" title="Tilt upward">↟ Tilt Up</button>
+    <button id="tiltDown" title="Tilt downward">↡ Tilt Down</button>
+    <button id="rockLeft" title="Rock left">↶ Rock Left</button>
+    <button id="rockRight" title="Rock right">↷ Rock Right</button>
+  </div></div>
+  <div class="small" style="margin-top:6px">Press and hold a button for continuous movement. Each tap makes a small adjustment.</div>
+</div></section>
 <aside class="side">
 <div class="section"><h3>Heart model</h3><div class="row"><button id="reset">Reset scene</button><button id="wire">Wireframe</button></div><label>Heart opacity <output id="opacityVal">100%</output></label><input id="opacity" type="range" min="20" max="100" value="100"><p class="hint">The primary model is a complete, closed external heart. It replaces the permanently opened half-heart cutaway.</p></div>
-<div class="section"><h3>Echocardiographic probe</h3><div class="row"><button id="translate" class="active">Move probe</button><button id="rotate">Rotate probe</button></div><div class="toggle"><input id="probeVisible" type="checkbox" checked><label for="probeVisible" style="margin:0">Show probe and plane</label></div><div class="toggle"><input id="sliceOn" type="checkbox" checked><label for="sliceOn" style="margin:0">Enable probe-controlled clipping</label></div><p class="hint">Use the colored transform arrows/rings beside the heart to translate or rotate the probe in 3D. The section plane follows the transducer face automatically.</p><div class="axis" id="probeReadout">Probe position: —</div></div>
+<div class="section"><h3>Echocardiographic probe</h3><div class="row"><button id="translate" class="active">Move probe</button><button id="rotate">Rotate probe</button></div><div class="toggle"><input id="probeVisible" type="checkbox" checked><label for="probeVisible" style="margin:0">Show probe and plane</label></div><div class="toggle"><input id="sliceOn" type="checkbox" checked><label for="sliceOn" style="margin:0">Enable probe-controlled clipping</label></div><p class="hint">Use the bottom control pad for six-axis translation and three types of rotation. The translucent fan-shaped scan plane follows the probe.</p><div class="axis" id="probeReadout">Probe position: —</div></div>
 <div class="section"><h3>Probe position (world coordinates)</h3><label>X <output id="xVal">0.18</output></label><input id="px" type="range" min="-0.35" max="0.35" step="0.001" value="0.18"><label>Y <output id="yVal">0.02</output></label><input id="py" type="range" min="-0.35" max="0.35" step="0.001" value="0.02"><label>Z <output id="zVal">0.00</output></label><input id="pz" type="range" min="-0.35" max="0.35" step="0.001" value="0"></div>
 <div class="section"><h3>Probe orientation</h3><label>Rotation X <output id="rxVal">0°</output></label><input id="rx" type="range" min="-180" max="180" value="0"><label>Rotation Y <output id="ryVal">-90°</output></label><input id="ry" type="range" min="-180" max="180" value="-90"><label>Rotation Z <output id="rzVal">0°</output></label><input id="rz" type="range" min="-180" max="180" value="0"><div class="row"><button id="probeReset">Reset probe</button><button id="centerProbe">Aim at heart</button></div></div>
 <div class="section"><h3>Important model limitation</h3><div class="note small">The new whole-heart asset is a closed external surface. The probe can control an arbitrary clipping plane, but this external-only mesh does not contain modeled chamber cavities, septa or valves. A true internal echo-like section requires a separate segmented internal-anatomy model; clipping the outside shell alone cannot reconstruct those structures.</div></div>
@@ -35,7 +54,7 @@ const camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight
 scene.add(new THREE.HemisphereLight(0xe8f3ff,0x4a2930,2.1));const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(2,4,4);scene.add(key);const fill=new THREE.DirectionalLight(0xa8d4e8,1.6);fill.position.set(-4,1,-3);scene.add(fill);const rim=new THREE.DirectionalLight(0xffc6b5,1.1);rim.position.set(1,-2,-4);scene.add(rim);
 const orbit=new TrackballControls(camera,renderer.domElement);orbit.rotateSpeed=3.2;orbit.zoomSpeed=1.15;orbit.panSpeed=.8;orbit.noZoom=false;orbit.noPan=false;orbit.staticMoving=false;orbit.dynamicDampingFactor=.12;orbit.target.set(0,0,0);
 let model=null,wire=false;const heartRoot=new THREE.Group();scene.add(heartRoot);
-const plane=new THREE.Plane(new THREE.Vector3(0,0,1),0);const planeHelper=new THREE.PlaneHelper(plane,.25,0x55d7ed);scene.add(planeHelper);
+const plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 // Procedural probe: handle, transducer housing and contact face. Local +Z is the beam/plane normal.
 const probe=new THREE.Group();scene.add(probe);
 const handleMat=new THREE.MeshStandardMaterial({color:0x263b48,roughness:.38,metalness:.28});const trimMat=new THREE.MeshStandardMaterial({color:0x75cbd8,roughness:.3,metalness:.35});const faceMat=new THREE.MeshStandardMaterial({color:0x142c38,roughness:.22,metalness:.1});
@@ -44,14 +63,58 @@ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.018,.014,.025,32),trimMat)
 const head=new THREE.Mesh(new THREE.BoxGeometry(.065,.045,.025),handleMat);head.position.z=.041;probe.add(head);
 const face=new THREE.Mesh(new THREE.BoxGeometry(.052,.033,.003),faceMat);face.position.z=.055;probe.add(face);
 const rimMesh=new THREE.Mesh(new THREE.BoxGeometry(.058,.039,.004),trimMat);rimMesh.position.z=.052;probe.add(rimMesh); // transducer trim ring
-const beam=new THREE.Mesh(new THREE.ConeGeometry(.055,.16,40,1,true),new THREE.MeshBasicMaterial({color:0x45d1e5,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));beam.rotation.x=Math.PI/2;beam.position.z=.14;probe.add(beam);
+// Fan-shaped phased-array sector: a translucent 2D scan plane in the probe's XZ plane.
+function makeSectorGeometry(radius=.255,halfAngle=Math.PI/6,segments=64){
+ const positions=[0,0,0],indices=[];
+ for(let i=0;i<=segments;i++){const a=-halfAngle+(2*halfAngle*i/segments);positions.push(Math.sin(a)*radius,0,Math.cos(a)*radius);}
+ for(let i=0;i<segments;i++){const a=0,b=i+1,c=i+2;indices.push(a,b,c);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
+}
+const sector=new THREE.Mesh(makeSectorGeometry(),new THREE.MeshBasicMaterial({color:0x42d7e8,transparent:true,opacity:.19,side:THREE.DoubleSide,depthWrite:false}));
+sector.position.set(0,0,.057);probe.add(sector);
+const sectorEdgePoints=[new THREE.Vector3(0,0,.057),new THREE.Vector3(0,0,.057)];
+for(let i=0;i<=64;i++){const a=-Math.PI/6+(Math.PI/3*i/64);sectorEdgePoints.push(new THREE.Vector3(Math.sin(a)*.255,0,.057+Math.cos(a)*.255));}
+const sectorOutline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(sectorEdgePoints.slice(2)),new THREE.LineBasicMaterial({color:0x78e9f2,transparent:true,opacity:.8}));
+probe.add(sectorOutline);
+const sectorSides=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,.057),new THREE.Vector3(Math.sin(-Math.PI/6)*.255,0,.057+Math.cos(-Math.PI/6)*.255),new THREE.Vector3(0,0,.057),new THREE.Vector3(Math.sin(Math.PI/6)*.255,0,.057+Math.cos(Math.PI/6)*.255)]),new THREE.LineBasicMaterial({color:0x78e9f2,transparent:true,opacity:.8}));
+probe.add(sectorSides);
 probe.position.set(.19,.02,0);probe.rotation.y=-Math.PI/2;
 const gizmo=new TransformControls(camera,renderer.domElement);gizmo.attach(probe);gizmo.setMode('translate');gizmo.setSpace('world');gizmo.setSize(.75);scene.add(gizmo.getHelper());
 gizmo.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;});
 const loader=new GLTFLoader();loader.load('./human-heart.glb',g=>{model=g.scene;heartRoot.add(model);const box=new THREE.Box3().setFromObject(heartRoot),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());const max=Math.max(size.x,size.y,size.z),scale=.23/max;heartRoot.scale.setScalar(scale);heartRoot.position.copy(center).multiplyScalar(-scale);const fitted=new THREE.Box3().setFromObject(heartRoot),s=fitted.getSize(new THREE.Vector3()),d=Math.max(s.x,s.y,s.z)*2.8;orbit.target.copy(fitted.getCenter(new THREE.Vector3()));camera.position.set(d*.9,d*.55,d*2.4);camera.near=d/100;camera.far=d*100;camera.updateProjectionMatrix();model.traverse(o=>{if(o.isMesh){o.frustumCulled=true;o.material=o.material.clone();o.material.side=THREE.DoubleSide;o.material.clippingPlanes=[];o.material.clipShadows=true;}});$('loading').style.display='none';updatePlane();},p=>{if(p.total)$('loading').textContent='Loading complete heart… '+Math.round(p.loaded/p.total*100)+'%';},e=>{$('loading').innerHTML='<span class="error">Could not load human-heart.glb. Run the GitHub Actions build and confirm the model download step completed.</span>';console.error(e);});
-function updatePlane(){probe.updateMatrixWorld(true);const point=probe.localToWorld(new THREE.Vector3(0,0,.057));const normal=new THREE.Vector3(1,0,0).transformDirection(probe.matrixWorld).normalize();plane.setFromNormalAndCoplanarPoint(normal,point);planeHelper.visible=$('probeVisible').checked&&$('sliceOn').checked; if(model)model.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.clippingPlanes=$('sliceOn').checked?[plane]:[]);}});$('probeReadout').textContent=`Probe position: ${probe.position.x.toFixed(3)}, ${probe.position.y.toFixed(3)}, ${probe.position.z.toFixed(3)}`;}
+function updatePlane(){
+ probe.updateMatrixWorld(true);
+ const point=probe.localToWorld(new THREE.Vector3(0,0,.057));
+ // The scan sector lies in the probe's local XZ plane, so its normal is local +Y.
+ const normal=new THREE.Vector3(0,1,0).transformDirection(probe.matrixWorld).normalize();
+ plane.setFromNormalAndCoplanarPoint(normal,point);
+ sector.visible=$('probeVisible').checked&&$('sliceOn').checked;
+ if(model)model.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.clippingPlanes=$('sliceOn').checked?[plane]:[]);}});
+ $('probeReadout').textContent=`Probe position: ${probe.position.x.toFixed(3)}, ${probe.position.y.toFixed(3)}, ${probe.position.z.toFixed(3)}`;
+}
 function syncSliders(){[['px','xVal',probe.position.x,3],['py','yVal',probe.position.y,3],['pz','zVal',probe.position.z,3],['rx','rxVal',THREE.MathUtils.radToDeg(probe.rotation.x),0],['ry','ryVal',THREE.MathUtils.radToDeg(probe.rotation.y),0],['rz','rzVal',THREE.MathUtils.radToDeg(probe.rotation.z),0]].forEach(([id,out,val,d])=>{$(id).value=val;$(out).textContent=Number(val).toFixed(d)+(id[0]==='r'?'°':'');});updatePlane();}
 [['px','x'],['py','y'],['pz','z']].forEach(([id,axis])=>$(id).addEventListener('input',()=>{probe.position[axis]=+$(id).value;syncSliders()}));[['rx','x'],['ry','y'],['rz','z']].forEach(([id,axis])=>$(id).addEventListener('input',()=>{probe.rotation[axis]=THREE.MathUtils.degToRad(+$(id).value);syncSliders()}));
+// Bottom-panel controls: tap for one step, hold for continuous adjustment.
+const moveStep=.004,rotStep=THREE.MathUtils.degToRad(1.5);
+function bindHold(id,action){
+ const el=$(id);let timer=null;
+ const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();action();stop();timer=setInterval(action,35);});
+ ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,stop));
+}
+bindHold('moveUp',()=>{probe.position.y+=moveStep;syncSliders()});
+bindHold('moveDown',()=>{probe.position.y-=moveStep;syncSliders()});
+bindHold('moveLeft',()=>{probe.position.x-=moveStep;syncSliders()});
+bindHold('moveRight',()=>{probe.position.x+=moveStep;syncSliders()});
+bindHold('moveForward',()=>{probe.position.z+=moveStep;syncSliders()});
+bindHold('moveBack',()=>{probe.position.z-=moveStep;syncSliders()});
+function localRotate(axis,angle){probe.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(axis,angle));probe.rotation.setFromQuaternion(probe.quaternion);syncSliders();}
+bindHold('rotateCCW',()=>localRotate(new THREE.Vector3(0,0,1),rotStep));
+bindHold('rotateCW',()=>localRotate(new THREE.Vector3(0,0,1),-rotStep));
+bindHold('tiltUp',()=>localRotate(new THREE.Vector3(1,0,0),-rotStep));
+bindHold('tiltDown',()=>localRotate(new THREE.Vector3(1,0,0),rotStep));
+bindHold('rockLeft',()=>localRotate(new THREE.Vector3(0,1,0),-rotStep));
+bindHold('rockRight',()=>localRotate(new THREE.Vector3(0,1,0),rotStep));
 $('translate').onclick=()=>{gizmo.setMode('translate');$('translate').classList.add('active');$('rotate').classList.remove('active')};$('rotate').onclick=()=>{gizmo.setMode('rotate');$('rotate').classList.add('active');$('translate').classList.remove('active')};
 $('probeVisible').onchange=()=>{probe.visible=$('probeVisible').checked;gizmo.getHelper().visible=probe.visible;updatePlane()};$('sliceOn').onchange=updatePlane;
 $('probeReset').onclick=()=>{probe.position.set(.19,.02,0);probe.rotation.set(0,-Math.PI/2,0);syncSliders()};$('centerProbe').onclick=()=>{const dir=new THREE.Vector3().subVectors(new THREE.Vector3(0,0,0),probe.position).normalize();probe.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);syncSliders()};
