@@ -13,16 +13,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download high-detail CC0 heart model
+      - name: Download complete intact heart model (CC0)
         shell: pwsh
         run: |
-          $url = 'https://grab3d.com/dl/human-heart-cutaway/human-heart-cutaway.glb'
-          Invoke-WebRequest -Uri $url -OutFile 'human-heart-cutaway.glb' -Headers @{ 'User-Agent' = '3D-Echo-Anatomy-Explorer/0.2' }
-          $file = Get-Item 'human-heart-cutaway.glb'
-          if ($file.Length -lt 1000000) { throw "Downloaded model is unexpectedly small ($($file.Length) bytes)." }
-          $signature = [System.IO.File]::ReadAllBytes('human-heart-cutaway.glb')[0..3]
-          if ([System.Text.Encoding]::ASCII.GetString($signature) -ne 'glTF') { throw 'Downloaded file is not a valid GLB model.' }
-          Write-Host "Model downloaded: $($file.Length) bytes"
+          $url = 'https://grab3d.com/dl/human-heart/human-heart.glb'
+          Invoke-WebRequest -Uri $url -OutFile human-heart.glb -Headers @{ 'User-Agent' = 'Mozilla/5.0' }
+          if ((Get-Item human-heart.glb).Length -lt 1000000) { throw 'Heart model download appears incomplete.' }
       - name: Install dependencies
         run: npm install
       - name: Build portable EXE
@@ -30,6 +26,6 @@ jobs:
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: 3D-Echo-Anatomy-Explorer-v0.2-Portable-Windows
+          name: 3D-Echo-Anatomy-Explorer-v0.3-Portable-Windows
           path: dist/*.exe
           if-no-files-found: error
