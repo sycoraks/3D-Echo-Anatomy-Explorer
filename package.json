@@ -1,7 +1,7 @@
 {
   "name": "3d-echo-anatomy-explorer",
-  "version": "0.1.0",
-  "description": "Interactive 3D heart anatomy explorer for echocardiography education",
+  "version": "0.2.0",
+  "description": "Realistic high-detail cardiac cutaway explorer for echocardiography education",
   "main": "main.js",
   "author": "3D Echo Anatomy Explorer",
   "license": "UNLICENSED",
@@ -11,7 +11,7 @@
     "appId": "org.echoanatomy.explorer",
     "productName": "3D Echo Anatomy Explorer",
     "directories": { "output": "dist" },
-    "files": ["main.js", "index.html", "package.json"],
+    "files": ["main.js", "index.html", "package.json", "human-heart-cutaway.glb"],
     "win": { "target": [{ "target": "portable", "arch": ["x64"] }] },
     "portable": { "artifactName": "3D-Echo-Anatomy-Explorer-${version}-Portable.exe" }
   }
