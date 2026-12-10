@@ -1,24 +1,20 @@
-3D ECHO ANATOMY EXPLORER v0.2.0
+3D Echo Anatomy Explorer v0.3
 
-Windows portable build source.
+This update changes the main model to a complete, closed external human heart and adds:
+- Trackball camera controls for unrestricted 3D viewing without polar-angle locking.
+- A separate procedural 3D echocardiographic probe.
+- Transform gizmo for moving and rotating the probe in 3D.
+- Probe-face-driven clipping plane: the plane follows the probe's position and orientation.
+- Numeric sliders for probe position and orientation.
 
-This release switches from the earlier external-heart-only mesh to a high-detail pre-opened cardiac cutaway model. The model is downloaded automatically during the GitHub Actions build and bundled into the portable EXE.
+IMPORTANT ANATOMICAL LIMITATION
+The whole-heart model from Grab3D is a closed external surface. It is not a segmented internal atlas. The probe can control the clipping plane, but clipping this external-only mesh cannot reveal realistic chamber cavities, septa, or valve structures. Those require a separate segmented internal cardiac model in a later release.
 
-Model source: Grab3D, Human Heart Cutaway
-https://grab3d.com/models/anatomy/human-heart-cutaway/
-License: CC0 1.0 (public domain dedication)
+MODEL AND LICENSE
+Human Heart by Grab3D, CC0 1.0. Model page: https://grab3d.com/models/anatomy/human-heart/
+The GitHub Actions workflow downloads the GLB and bundles it into the portable Windows build.
 
-The model listing describes open chambers, valve leaflets, chordae tendineae, and great vessels. It is a single cutaway teaching asset, not a fully segmented atlas: independent per-structure selection/hiding is not included in v0.2.
+BUILD
+Upload the contents of this folder to the existing GitHub repository, replacing index.html, main.js, package.json, README.txt, and .github/workflows/build-windows.yml. Run the workflow named "Build portable Windows EXE" under Actions. Download the artifact named "3D-Echo-Anatomy-Explorer-v0.3-Portable-Windows".
 
-Build requirements are installed automatically by GitHub Actions. No Python or Node.js installation is required on the user's Windows PC.
-
-To build:
-1. Upload/replace the project files in the GitHub repository, preserving .github/workflows/build-windows.yml.
-2. Open Actions.
-3. Select Build portable Windows EXE.
-4. Click Run workflow.
-5. Download the artifact after the run succeeds, extract it, and run the EXE.
-
-The application loads Three.js modules from jsDelivr, so an internet connection is currently required for the rendering libraries. The heart model itself is bundled inside the EXE.
-
-Educational visualization only; not for clinical diagnosis or measurement.
+Internet is required for the Three.js modules loaded from jsDelivr. The heart GLB is bundled locally.
